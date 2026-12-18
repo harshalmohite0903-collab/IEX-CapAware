@@ -1,27 +1,55 @@
-# Reproducibility package
+# Reproducibility material
 
 Cap-Aware Gradient Boosting and a Residual Network Hybrid for Day-Ahead Electricity Price and Cleared Volume
 Forecasting in the Indian Energy Exchange (IJIES, revision R1).
 
-## Contents
+All files are in the top level of this repository.
 
-| Folder | What it holds |
+## Data
+
+| File | What it holds |
 |---|---|
-| `Data_IEX_DAM/source_manifest.csv` | Dated manifest of the 114 exported monthly files (hourly and 15-minute views): rows, first and last delivery date, download date, size and SHA-256. The files used in the study, `DAM_1h/IEX_DAM_1h_ALL.csv` and `DAM_15min/IEX_DAM_15min_ALL.csv` (public IEX market-snapshot data, delivery days 1 April 2022 - 6 November 2026; the study uses the hours from 4 April 2022), are included; `scripts/download_iex_dam.py` rebuilds them from the public IEX pages, and the checksums let you confirm that a new download matches ours. |
-| `scripts/download_iex_dam.py` | Rebuilds the hourly and 15-minute data files from the public IEX market-snapshot pages. |
-| `docs/PSEUDOCODE.md` | Step-by-step pseudocode of the inputs, transformation, both proposed methods, the comparators and the evaluation. |
-| `config/` | `experiment_config.json` (data conventions, cap schedule and label, transformation, all hyper-parameters, seeds, epoch and checkpoint rules, out-of-fold settings, evaluation definitions), `refit_timestamps.csv` (every monthly re-fit and when it is available), `run_info_all_origins.json` (settings and run times recorded by each run). |
-| `forecasts/` | 6 files `forecasts_<origin>_<target>.csv`: delivery time, delivery date and hour, issue time (D-1 12:00 IST), re-fit month, actual value, the forecasts of every model, and for the price the cap in force and the cap label. |
-| `results/` | `main_run/` (outputs of the main experiment, including the test forecasts of Tables 7-14), `rolling/`, `post_hoc/`, `post_hoc2/`, `extra/` (outputs of the revision analyses). |
+| `IEX_DAM_1h_ALL.csv` | Hourly IEX day-ahead market data (public market-snapshot data, delivery days 1 April 2022 - 6 November 2026; the study uses the hours from 4 April 2022). |
+| `IEX_DAM_15min_ALL.csv` | The same data in the 15-minute view of the exchange. |
+| `source_manifest.csv` | Dated manifest of the 114 exported monthly files (hourly and 15-minute views): rows, first and last delivery date, download date, size and SHA-256. |
+| `download_iex_dam.py` | Rebuilds both data files from the public IEX market-snapshot pages. |
+
+## Methods and settings
+
+| File | What it holds |
+|---|---|
+| `PSEUDOCODE.md` | Step-by-step pseudocode of the inputs, transformation, both proposed methods, the comparators and the evaluation. |
+| `experiment_config.json` | Data conventions, cap schedule and label, transformation, all hyper-parameters, seeds, epoch and checkpoint rules, out-of-fold settings and evaluation definitions. |
+| `refit_timestamps.csv` | Every monthly re-fit and the time from which it is available. |
+| `run_info_all_origins.json` | Settings and run times recorded by each run. |
+| `requirements.txt` | Package versions. |
+
+## Forecasts
+
+| File | What it holds |
+|---|---|
+| `forecasts_<origin>_<target>.csv` (6 files) | Origins O1 (Jul-Dec 2024), O2 (Jan-Jun 2025) and test (1 Jan - 6 Nov 2026); targets Price and Load (cleared volume). Delivery time, delivery date and hour, issue time (D-1 12:00 IST), re-fit month, actual value, the forecasts of every model, and for the price the cap in force and the cap label. |
+| `predictions_<origin>_<target>[_cb, _lear].csv`, `run_info_<origin>_<target>[_cb, _lear].json` | Raw outputs of the monthly re-trained models (`_cb`: CatBoost, `_lear`: LEAR) and their run settings. |
+| `catboost_tuning_<target>.csv` | Validation results of the CatBoost settings. |
+
+## Results of the revision analyses
+
+| File | Paper |
+|---|---|
+| `accuracy_by_origin.csv`, `paired_by_origin.csv`, `paired_comparisons.csv` | Accuracy at the three origins and paired comparisons with block-bootstrap intervals (Tables 15-16). |
+| `price_common_cap_policy.csv`, `cap_classifier_behaviour.csv` | Cap policy and classifier comparisons (Tables 17-18). |
+| `price_cap_event_detection.csv`, `load_high_volume_decision.csv` | Exact cap events and the fixed-threshold high-volume decision task (Tables 19-20). |
+| `monthly_market_stats.csv`, `regime_slices.csv`, `supply_limit_evidence.json` | Regime change in 2026 (Section 5.8, Table A4). |
+| `persistence_fallback.csv`, `persistence_fallback_chosen.json` | Validated persistence fallback for the volume. |
+| `dated_example_2026-03-01.csv`, `unchanged_hours.json`, `facts.json` | Dated forecast example (Table A2) and counts quoted in the text. |
 
 ## How to use
 
-1. The data files are in `Data_IEX_DAM/`. To rebuild them from the source run
-   `python scripts/download_iex_dam.py Data_IEX_DAM/DAM_1h 2022-04 2026-11-06 --hourly` (and without `--hourly` into
-   `Data_IEX_DAM/DAM_15min`), then compare the files with `Data_IEX_DAM/source_manifest.csv`.
-2. The files in `forecasts/` hold the actual values and the forecasts of every model, so all accuracy measures,
+1. To rebuild the data from the source run `python download_iex_dam.py DAM_1h 2022-04 2026-11-06 --hourly`
+   (and without `--hourly` into `DAM_15min`), then compare the files with `source_manifest.csv`.
+2. The `forecasts_*.csv` files hold the actual values and the forecasts of every model, so all accuracy measures,
    paired comparisons and decision tables of the paper can be recomputed from them with the definitions in
-   `config/experiment_config.json` and `docs/PSEUDOCODE.md`.
+   `experiment_config.json` and `PSEUDOCODE.md`.
 
 ## Code availability
 
