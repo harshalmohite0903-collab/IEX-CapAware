@@ -1,0 +1,19 @@
+Target,Model,K_days,Origin,MAE_model,MAE_naive,MAE_switch,Share_days_naive_pct
+Load,P2 GBM-ResNet hybrid,7,Jul-Dec 2024,829.29,855.05,800.42,29.89
+Load,P2 GBM-ResNet hybrid,7,Jan-Jun 2025,691.28,758.32,696.14,18.78
+Load,P2 GBM-ResNet hybrid,7,Jan-Nov 2026 (test),926.5,914.04,868.65,41.29
+Load,P2 GBM-ResNet hybrid,14,Jul-Dec 2024,829.29,855.05,800.64,24.46
+Load,P2 GBM-ResNet hybrid,14,Jan-Jun 2025,691.28,758.32,697.19,12.71
+Load,P2 GBM-ResNet hybrid,14,Jan-Nov 2026 (test),926.5,914.04,867.33,40.32
+Load,P2 GBM-ResNet hybrid,28,Jul-Dec 2024,829.29,855.05,794.09,14.13
+Load,P2 GBM-ResNet hybrid,28,Jan-Jun 2025,691.28,758.32,693.46,7.18
+Load,P2 GBM-ResNet hybrid,28,Jan-Nov 2026 (test),926.5,914.04,879.38,39.35
+Price,P1 CR-GBM,7,Jul-Dec 2024,511.23,627.15,521.42,10.33
+Price,P1 CR-GBM,7,Jan-Jun 2025,495.32,659.19,500.97,10.5
+Price,P1 CR-GBM,7,Jan-Nov 2026 (test),521.79,632.77,521.06,17.74
+Price,P1 CR-GBM,14,Jul-Dec 2024,511.23,627.15,521.74,6.52
+Price,P1 CR-GBM,14,Jan-Jun 2025,495.32,659.19,494.29,8.84
+Price,P1 CR-GBM,14,Jan-Nov 2026 (test),521.79,632.77,528.15,12.58
+Price,P1 CR-GBM,28,Jul-Dec 2024,511.23,627.15,514.77,0.54
+Price,P1 CR-GBM,28,Jan-Jun 2025,495.32,659.19,509.25,11.05
+Price,P1 CR-GBM,28,Jan-Nov 2026 (test),521.79,632.77,526.77,6.45

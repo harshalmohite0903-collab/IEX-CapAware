@@ -1,0 +1,16 @@
+Origin,Band,Hours,Mean_p,Share_triggered_pct
+Jul-Dec 2024,y < 0.5C,3546,0.007,0.733
+Jul-Dec 2024,0.5C <= y < 0.9C,331,0.15,16.918
+Jul-Dec 2024,0.9C <= y < C-1,79,0.434,50.633
+Jul-Dec 2024,at cap (y >= C-1),460,0.764,87.826
+Jul-Dec 2024,Brier score,4416,0.03,11.911
+Jan-Jun 2025,y < 0.5C,3231,0.007,0.557
+Jan-Jun 2025,0.5C <= y < 0.9C,489,0.21,24.744
+Jan-Jun 2025,0.9C <= y < C-1,123,0.539,65.854
+Jan-Jun 2025,at cap (y >= C-1),501,0.812,91.816
+Jan-Jun 2025,Brier score,4344,0.04,15.654
+Jan-Nov 2026 (test),y < 0.5C,4675,0.01,1.07
+Jan-Nov 2026 (test),0.5C <= y < 0.9C,738,0.179,21.409
+Jan-Nov 2026 (test),0.9C <= y < C-1,143,0.386,46.154
+Jan-Nov 2026 (test),at cap (y >= C-1),1884,0.867,92.994
+Jan-Nov 2026 (test),Brier score,7440,0.04,27.231

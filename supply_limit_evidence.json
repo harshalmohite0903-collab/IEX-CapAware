@@ -1,0 +1,26 @@
+{
+ "Sep-Oct 2026": {
+  "hours": 1464,
+  "cap_hours": 777,
+  "MCV_over_sell_at_cap_pct": 99.2,
+  "MCV_over_sell_other_pct": 51.1,
+  "share_cap_hours_MCV_ge_95pct_sell": 95.2,
+  "buy_over_sell_at_cap": 47.91
+ },
+ "Jan-Aug 2026": {
+  "hours": 5832,
+  "cap_hours": 1084,
+  "MCV_over_sell_at_cap_pct": 88.3,
+  "MCV_over_sell_other_pct": 43.6,
+  "share_cap_hours_MCV_ge_95pct_sell": 49.4,
+  "buy_over_sell_at_cap": 9.78
+ },
+ "Training period": {
+  "hours": 28225,
+  "cap_hours": 3964,
+  "MCV_over_sell_at_cap_pct": 97.7,
+  "MCV_over_sell_other_pct": 54.1,
+  "share_cap_hours_MCV_ge_95pct_sell": 84.5,
+  "buy_over_sell_at_cap": 4.45
+ }
+}

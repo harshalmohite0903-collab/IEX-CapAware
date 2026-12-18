@@ -1,0 +1,19 @@
+Target,Slice,Hours,A,B,MAE_A,MAE_B,Pct_reduction,Pct_lo,Pct_hi
+Price,Jan-Apr 2026,2880,P1 CR-GBM,GBM rolling,466.36,473.51,1.51,-1.93,5.89
+Price,Jan-Apr 2026,2880,P2 GBM-ResNet hybrid,GBM rolling,473.41,473.51,0.02,-5.27,4.42
+Price,Jan-Apr 2026,2880,P2 GBM-ResNet hybrid,Naive (previous day),473.41,550.39,13.99,-0.63,24.83
+Price,May-Aug 2026,2952,P1 CR-GBM,GBM rolling,584.73,606.01,3.51,0.45,6.89
+Price,May-Aug 2026,2952,P2 GBM-ResNet hybrid,GBM rolling,599.13,606.01,1.13,-1.23,4.47
+Price,May-Aug 2026,2952,P2 GBM-ResNet hybrid,Naive (previous day),599.13,753.79,20.52,13.71,25.54
+Price,Sep-Nov 2026 (bid shift),1608,P1 CR-GBM,GBM rolling,505.54,513.53,1.56,-2.07,6.13
+Price,Sep-Nov 2026 (bid shift),1608,P2 GBM-ResNet hybrid,GBM rolling,533.05,513.53,-3.8,-12.56,4.17
+Price,Sep-Nov 2026 (bid shift),1608,P2 GBM-ResNet hybrid,Naive (previous day),533.05,558.15,4.5,-10.73,18.9
+Load,Jan-Apr 2026,2880,P1 CR-GBM,GBM rolling,876.98,860.64,-1.9,-4.58,0.62
+Load,Jan-Apr 2026,2880,P2 GBM-ResNet hybrid,GBM rolling,848.2,860.64,1.44,-0.46,3.52
+Load,Jan-Apr 2026,2880,P2 GBM-ResNet hybrid,Naive (previous day),848.2,851.11,0.34,-9.57,8.06
+Load,May-Aug 2026,2952,P1 CR-GBM,GBM rolling,935.53,918.48,-1.86,-4.05,0.8
+Load,May-Aug 2026,2952,P2 GBM-ResNet hybrid,GBM rolling,904.99,918.48,1.47,-0.38,3.51
+Load,May-Aug 2026,2952,P2 GBM-ResNet hybrid,Naive (previous day),904.99,990.91,8.67,4.19,13.12
+Load,Sep-Nov 2026 (bid shift),1608,P1 CR-GBM,GBM rolling,1091.02,1054.09,-3.5,-6.86,-0.95
+Load,Sep-Nov 2026 (bid shift),1608,P2 GBM-ResNet hybrid,GBM rolling,1106.22,1054.09,-4.95,-12.33,-0.12
+Load,Sep-Nov 2026 (bid shift),1608,P2 GBM-ResNet hybrid,Naive (previous day),1106.22,885.63,-24.91,-56.96,-6.4

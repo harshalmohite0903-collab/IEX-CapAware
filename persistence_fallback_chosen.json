@@ -1,0 +1,42 @@
+{
+  "Load": {
+    "model": "P2 GBM-ResNet hybrid",
+    "K": 28,
+    "pretest_MAE_switch": 744.1873920479333,
+    "pretest_MAE_model": 760.8506208212483,
+    "pretest_gain_pct": 2.1900788824130886,
+    "recommend": true,
+    "test_MAE_switch": 879.3762235269182,
+    "test_share_naive_days_pct": 39.35483870967742,
+    "test_gain_vs_model_pct": [
+      5.086249887310044,
+      0.0287042411582781,
+      10.980697813659672
+    ],
+    "test_gain_vs_naive_pct": [
+      3.7922807649618795,
+      0.4078416543665259,
+      6.7019355466964425
+    ]
+  },
+  "Price": {
+    "model": "P1 CR-GBM",
+    "K": 14,
+    "pretest_MAE_switch": 508.1268233890019,
+    "pretest_MAE_model": 503.3404452458058,
+    "pretest_gain_pct": -0.9509226187573037,
+    "recommend": false,
+    "test_MAE_switch": 528.1510573429201,
+    "test_share_naive_days_pct": 12.580645161290322,
+    "test_gain_vs_model_pct": [
+      -1.218763561950302,
+      -3.5379131594386517,
+      0.6738871282345018
+    ],
+    "test_gain_vs_naive_pct": [
+      16.53333652991481,
+      10.797766659278675,
+      21.588591968352173
+    ]
+  }
+}

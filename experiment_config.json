@@ -1,0 +1,112 @@
+{
+  "data": {
+    "segment": "IEX Day-Ahead Market (DAM), market snapshot, all-India",
+    "first_hour_used": "2022-04-04 00:00 IST",
+    "last_hour_used": "2026-11-06 23:00 IST",
+    "delivery_hour_convention": "hour 1 = 00:00-01:00 IST of delivery date D",
+    "hourly_from_15min": "MWh = mean of the four 15-minute MW values (= sum x 0.25 h); MCP = time-weighted mean",
+    "volume_target": "MCV (market clearing volume), not final scheduled volume"
+  },
+  "price_cap_Rs_per_MWh": [
+    {
+      "from": "2022-04-04",
+      "to": "2023-04-03",
+      "cap": 12000,
+      "source": "CERC order 05/SM/2022"
+    },
+    {
+      "from": "2023-04-04",
+      "to": null,
+      "cap": 10000,
+      "source": "CERC order 04/SM/2023"
+    }
+  ],
+  "cap_label": "c_t = 1 if MCP_t >= C_t - 1",
+  "common_cap_policy": "every price forecast is replaced by min(forecast, C_t) before evaluation",
+  "splits": {
+    "train": "2022-04-11 to 2025-06-30 (28,248 calendar hours; first complete input row 2022-04-11 23:00, so 28,225 hours are used; data from 2022-04-04 supply the lags)",
+    "validation": "2025-07-01 to 2025-12-31 (4,416 hours)",
+    "test": "2026-01-01 to 2026-11-06 (7,440 hours)",
+    "extra_origins": {
+      "O1": "2024-07-01 to 2024-12-31",
+      "O2": "2025-01-01 to 2025-06-30"
+    },
+    "note": "O1 and O2 re-use the settings chosen on the 2025-H2 validation period"
+  },
+  "forecast_timing": {
+    "bid_window_for_day_D": "D-1, 10:00-12:00 IST",
+    "forecast_issued": "D-1, 12:00 IST",
+    "results_of_day_D-1_published": "D-2, about 15:00 IST",
+    "latest_eligible_observation": "delivery hour 24 of D-1 for MCP, MCV, purchase and sell bids",
+    "monthly_refit_for_month_M": "uses rows with delivery time < first day of M; completed between M-2 15:00 and M-1 12:00 IST"
+  },
+  "transform": "x -> (x - median) / (1.4826 MAD) -> asinh -> standardise (training statistics of each re-fit); MAD or sd of 0 replaced by 1; inverse after clipping z to [zmin - 0.25 r, zmax + 0.25 r]",
+  "gbm": {
+    "model": "sklearn HistGradientBoostingRegressor",
+    "loss": "absolute_error",
+    "learning_rate": 0.03,
+    "max_leaf_nodes": 31,
+    "max_iter": 800,
+    "early_stopping": "sklearn default 'auto' (on when > 10,000 rows; random 10% holdout, 10 rounds)",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "seed_average": "in the transformed (z) scale"
+  },
+  "p1_cr_gbm": {
+    "windows_days": "see run_info (chosen on validation)",
+    "window_average": "on the price scale",
+    "cap_classifier": {
+      "model": "HistGradientBoostingClassifier",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "max_iter": 400,
+      "tau_grid": [
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+      ],
+      "tau": 0.3,
+      "blend": "(1 - p) y_hat + p C_t if p >= tau"
+    }
+  },
+  "p2_hybrid": {
+    "combination": "w * GBM_z + (1 - w) * ResNet_z, w chosen on validation (see run_info)",
+    "resnet": {
+      "blocks": 4,
+      "width": 128,
+      "dropout": 0.1,
+      "loss": "L1",
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batches": "random permutation split into len // 256 batches per epoch",
+      "epochs": "chosen by early stopping on validation (patience 6, max 60), then fixed for all test re-fits; no checkpoint selection"
+    }
+  },
+  "oof_residual_corrector": {
+    "warm_up": "first 30% of training rows",
+    "blocks": 6,
+    "seeds": 3
+  },
+  "evaluation": {
+    "dm_test": "d_t = |e_A,t| - |e_B,t| (A = compared, B = proposed); Newey-West (Bartlett, 23 lags); two-sided N(0,1); daily version: daily mean losses, bandwidth 7, t distribution",
+    "bootstrap": "moving blocks of 7 whole days, 4,000 replicates, percentile 95% interval; pooled origins resampled within origin",
+    "multiplicity": "Holm over the four primary comparisons",
+    "primary_comparisons": [
+      "Price: P1 vs GBM rolling",
+      "Price: P1 vs CatBoost rolling",
+      "Load: P2 vs GBM rolling",
+      "Load: P2 vs CatBoost rolling"
+    ],
+    "direction": "up if y_t > y_(t-24); forecast up if y_hat_t > y_(t-24); unchanged hours count as not up",
+    "smape": "100/N sum 2|y - y_hat| / (|y| + |y_hat|)",
+    "high_volume_threshold_MWh": 8879.25
+  }
+}

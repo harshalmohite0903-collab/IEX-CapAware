@@ -1,0 +1,19 @@
+{
+  "target": "Load",
+  "origin": "O2",
+  "first_ts": "2025-01-01 00:00:00",
+  "last_ts": "2025-06-30 23:00:00",
+  "hours": 4344,
+  "fixed": {
+    "tau": null,
+    "w": 0.4,
+    "w_mlp": 0.55,
+    "e_net": 3,
+    "e_mlp": 8
+  },
+  "catboost": false,
+  "times_s": {
+    "LEAR": 98.0
+  },
+  "runtime_min": 1.7
+}

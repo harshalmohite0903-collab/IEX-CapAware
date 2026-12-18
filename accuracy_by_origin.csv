@@ -1,0 +1,58 @@
+Target,Origin,Model,MAE,RMSE
+Price,Jul-Dec 2024,Naive (previous day),627.2,1211.2
+Price,Jul-Dec 2024,LEAR rolling,644.5,996.8
+Price,Jul-Dec 2024,CatBoost rolling,532.1,931.9
+Price,Jul-Dec 2024,GBM rolling,521.1,920.4
+Price,Jul-Dec 2024,GBM rolling + cap classifier,512.3,931.2
+Price,Jul-Dec 2024,Window average rolling,520.3,899.5
+Price,Jul-Dec 2024,P1 CR-GBM,511.2,917.5
+Price,Jul-Dec 2024,ResNet rolling,517.3,915.7
+Price,Jul-Dec 2024,GBM + MLP hybrid (no skip),513.4,898.4
+Price,Jul-Dec 2024,P2 GBM-ResNet hybrid,506.9,893.9
+Load,Jul-Dec 2024,Naive (previous day),855.0,1151.2
+Load,Jul-Dec 2024,LEAR rolling,865.5,1103.6
+Load,Jul-Dec 2024,CatBoost rolling,875.2,1146.2
+Load,Jul-Dec 2024,GBM rolling,827.3,1083.6
+Load,Jul-Dec 2024,Window average rolling,824.3,1067.2
+Load,Jul-Dec 2024,P1 CR-GBM,824.3,1067.2
+Load,Jul-Dec 2024,ResNet rolling,849.6,1100.4
+Load,Jul-Dec 2024,GBM + MLP hybrid (no skip),822.2,1081.1
+Load,Jul-Dec 2024,P2 GBM-ResNet hybrid,829.3,1079.6
+Price,Jan-Jun 2025,Naive (previous day),659.2,1258.7
+Price,Jan-Jun 2025,LEAR rolling,615.5,999.3
+Price,Jan-Jun 2025,CatBoost rolling,523.2,937.4
+Price,Jan-Jun 2025,GBM rolling,511.9,939.9
+Price,Jan-Jun 2025,GBM rolling + cap classifier,503.7,944.3
+Price,Jan-Jun 2025,Window average rolling,506.7,912.3
+Price,Jan-Jun 2025,P1 CR-GBM,495.3,924.7
+Price,Jan-Jun 2025,ResNet rolling,526.0,944.3
+Price,Jan-Jun 2025,GBM + MLP hybrid (no skip),500.8,917.7
+Price,Jan-Jun 2025,P2 GBM-ResNet hybrid,505.2,911.3
+Load,Jan-Jun 2025,Naive (previous day),758.3,1035.8
+Load,Jan-Jun 2025,LEAR rolling,756.8,981.5
+Load,Jan-Jun 2025,CatBoost rolling,692.6,920.4
+Load,Jan-Jun 2025,GBM rolling,706.9,934.0
+Load,Jan-Jun 2025,Window average rolling,707.3,939.2
+Load,Jan-Jun 2025,P1 CR-GBM,707.3,939.2
+Load,Jan-Jun 2025,ResNet rolling,701.4,927.6
+Load,Jan-Jun 2025,GBM + MLP hybrid (no skip),693.2,918.2
+Load,Jan-Jun 2025,P2 GBM-ResNet hybrid,691.3,916.7
+Price,Jan-Nov 2026 (test),Naive (previous day),632.8,1276.7
+Price,Jan-Nov 2026 (test),LEAR rolling,716.2,1200.3
+Price,Jan-Nov 2026 (test),CatBoost rolling,571.2,1065.4
+Price,Jan-Nov 2026 (test),GBM rolling,534.7,1043.6
+Price,Jan-Nov 2026 (test),GBM rolling + cap classifier,511.7,1044.3
+Price,Jan-Nov 2026 (test),Window average rolling,586.8,1064.9
+Price,Jan-Nov 2026 (test),P1 CR-GBM,521.8,1050.1
+Price,Jan-Nov 2026 (test),ResNet rolling,557.1,1092.8
+Price,Jan-Nov 2026 (test),GBM + MLP hybrid (no skip),526.8,1044.0
+Price,Jan-Nov 2026 (test),P2 GBM-ResNet hybrid,536.2,1048.5
+Load,Jan-Nov 2026 (test),Naive (previous day),914.0,1247.1
+Load,Jan-Nov 2026 (test),LEAR rolling,986.5,1277.8
+Load,Jan-Nov 2026 (test),CatBoost rolling,975.6,1281.6
+Load,Jan-Nov 2026 (test),GBM rolling,925.4,1213.2
+Load,Jan-Nov 2026 (test),Window average rolling,946.5,1239.4
+Load,Jan-Nov 2026 (test),P1 CR-GBM,946.5,1239.4
+Load,Jan-Nov 2026 (test),ResNet rolling,950.7,1238.1
+Load,Jan-Nov 2026 (test),GBM + MLP hybrid (no skip),938.1,1222.6
+Load,Jan-Nov 2026 (test),P2 GBM-ResNet hybrid,926.5,1210.0

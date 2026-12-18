@@ -1,0 +1,19 @@
+{
+  "target": "Price",
+  "origin": "O2",
+  "first_ts": "2025-01-01 00:00:00",
+  "last_ts": "2025-06-30 23:00:00",
+  "hours": 4344,
+  "fixed": {
+    "tau": 0.3,
+    "w": 0.35,
+    "w_mlp": 0.5,
+    "e_net": 7,
+    "e_mlp": 7
+  },
+  "catboost": false,
+  "times_s": {
+    "LEAR": 90.0
+  },
+  "runtime_min": 1.5
+}

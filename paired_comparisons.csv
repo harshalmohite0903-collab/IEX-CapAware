@@ -1,0 +1,21 @@
+Type,Target,Proposed_A,Compared_B,Cap_policy,MAE_A,MAE_B,MAE_diff_B_minus_A,CI95_lo,CI95_hi,Pct_reduction,Pct_lo,Pct_hi,DM_hourly,p_hourly,DM_daily,p_daily,p_daily_Holm
+primary,Price,P1 CR-GBM,GBM rolling,unconstrained,521.8397,539.653,17.8133,6.1375,30.7452,3.3009,1.1259,5.7283,3.4365,0.0006,2.8489,0.0047,
+primary,Price,P1 CR-GBM,GBM rolling,capped at C,521.7917,534.7296,12.9379,2.1293,24.7785,2.4195,0.3772,4.6758,2.5476,0.0108,2.2612,0.0244,0.0733
+primary,Price,P2 GBM-ResNet hybrid,GBM rolling,unconstrained,546.0354,539.653,-6.3824,-20.0577,8.2386,-1.1827,-3.7045,1.5411,-1.0717,0.2839,-0.8598,0.3906,
+primary,Price,P2 GBM-ResNet hybrid,GBM rolling,capped at C,536.1811,534.7296,-1.4516,-15.6424,13.5825,-0.2715,-2.8562,2.5077,-0.245,0.8065,-0.1904,0.8491,1.0
+primary,Load,P2 GBM-ResNet hybrid,GBM rolling,unconstrained,926.5003,925.3994,-1.1009,-23.057,15.9961,-0.119,-2.4711,1.76,-0.1712,0.864,-0.1129,0.9102,1.0
+primary,Load,P1 CR-GBM,GBM rolling,unconstrained,946.4712,925.3994,-21.0717,-35.9763,-7.7986,-2.277,-3.8774,-0.8394,-4.0332,0.0001,-2.9057,0.0039,0.0157
+exploratory,Price,P1 CR-GBM,Window average rolling,unconstrained,521.8397,588.5565,66.7168,37.1144,105.8124,11.3357,6.4045,17.2979,8.0005,0.0,3.8137,0.0002,
+exploratory,Price,P1 CR-GBM,Window average rolling,capped at C,521.7917,586.8493,65.0576,35.4725,104.1552,11.0859,6.134,17.0631,7.7845,0.0,3.7132,0.0002,
+exploratory,Price,P1 CR-GBM,P2 GBM-ResNet hybrid,unconstrained,521.8397,546.0354,24.1957,11.7076,35.6234,4.4312,2.1056,6.5406,3.9331,0.0001,3.8351,0.0002,
+exploratory,Price,P1 CR-GBM,P2 GBM-ResNet hybrid,capped at C,521.7917,536.1811,14.3895,1.9062,26.0901,2.6837,0.3603,4.8107,2.3502,0.0188,2.2602,0.0245,
+exploratory,Price,P2 GBM-ResNet hybrid,GBM + MLP hybrid (no skip),unconstrained,546.0354,540.4672,-5.5682,-14.0296,4.5241,-1.0303,-2.5496,0.8581,-1.6186,0.1055,-1.1629,0.2458,
+exploratory,Price,P2 GBM-ResNet hybrid,GBM + MLP hybrid (no skip),capped at C,536.1811,526.8464,-9.3347,-17.2583,0.5566,-1.7718,-3.2175,0.104,-2.7399,0.0061,-2.0481,0.0414,
+exploratory,Load,P2 GBM-ResNet hybrid,GBM + MLP hybrid (no skip),unconstrained,926.5003,938.1165,11.6161,-1.6319,25.84,1.2382,-0.1716,2.7641,2.4728,0.0134,1.6613,0.0977,
+exploratory,Price,P2 GBM-ResNet hybrid,ResNet rolling,unconstrained,546.0354,573.3048,27.2694,17.6767,36.3377,4.7565,3.0839,6.1739,7.4546,0.0,5.3454,0.0,
+exploratory,Price,P2 GBM-ResNet hybrid,ResNet rolling,capped at C,536.1811,557.1206,20.9394,11.1136,29.7262,3.7585,2.0422,5.1779,5.78,0.0,4.1652,0.0,
+exploratory,Load,P2 GBM-ResNet hybrid,ResNet rolling,unconstrained,926.5003,950.6655,24.1652,12.1181,37.8038,2.5419,1.3058,3.8214,5.6344,0.0,3.7914,0.0002,
+exploratory,Load,P2 GBM-ResNet hybrid,Naive (previous day),unconstrained,926.5003,914.0392,-12.4612,-81.3268,43.801,-1.3633,-9.3374,4.7202,-0.6149,0.5386,-0.3876,0.6986,
+exploratory,Price,P1 CR-GBM,Naive (previous day),unconstrained,521.8397,632.7689,110.9291,70.2066,151.3417,17.5308,11.5388,22.7219,6.0554,0.0,5.4226,0.0,
+exploratory,Price,P1 CR-GBM,Naive (previous day),capped at C,521.7917,632.7689,110.9772,70.2509,151.3831,17.5383,11.546,22.7291,6.0574,0.0,5.4242,0.0,
+exploratory,Load,P2 GBM-ResNet hybrid,P1 CR-GBM,unconstrained,926.5003,946.4712,19.9708,1.4035,38.0109,2.11,0.1421,4.0423,3.0035,0.0027,2.1251,0.0344,

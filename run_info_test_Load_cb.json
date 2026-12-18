@@ -1,0 +1,23 @@
+{
+  "target": "Load",
+  "origin": "test",
+  "first_ts": "2026-01-01 00:00:00",
+  "last_ts": "2026-11-06 23:00:00",
+  "hours": 7440,
+  "fixed": {
+    "tau": null,
+    "w": 0.4,
+    "w_mlp": 0.55,
+    "e_net": 3,
+    "e_mlp": 8
+  },
+  "catboost": true,
+  "catboost_choice": {
+    "depth": 8,
+    "lr": 0.03
+  },
+  "times_s": {
+    "CatBoost": 907.4
+  },
+  "runtime_min": 16.5
+}

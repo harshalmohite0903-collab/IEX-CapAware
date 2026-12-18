@@ -1,0 +1,23 @@
+{
+  "target": "Price",
+  "origin": "O1",
+  "first_ts": "2024-07-01 00:00:00",
+  "last_ts": "2024-12-31 23:00:00",
+  "hours": 4416,
+  "fixed": {
+    "tau": 0.3,
+    "w": 0.35,
+    "w_mlp": 0.5,
+    "e_net": 7,
+    "e_mlp": 7
+  },
+  "catboost": true,
+  "catboost_choice": {
+    "depth": 6,
+    "lr": 0.03
+  },
+  "times_s": {
+    "CatBoost": 160.9
+  },
+  "runtime_min": 4.1
+}

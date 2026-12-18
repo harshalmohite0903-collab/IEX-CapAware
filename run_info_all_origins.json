@@ -1,0 +1,381 @@
+{
+  "O1_Price": {
+    "target": "Price",
+    "origin": "O1",
+    "first_ts": "2024-07-01 00:00:00",
+    "last_ts": "2024-12-31 23:00:00",
+    "hours": 4416,
+    "fixed": {
+      "tau": 0.3,
+      "w": 0.35,
+      "w_mlp": 0.5,
+      "e_net": 7,
+      "e_mlp": 7
+    },
+    "catboost": false,
+    "times_s": {
+      "GBM": 872.2,
+      "classifier": 77.6,
+      "ResNet+MLP": 686.4,
+      "LEAR": 99.1
+    },
+    "runtime_min": 29.0
+  },
+  "O1_Load": {
+    "target": "Load",
+    "origin": "O1",
+    "first_ts": "2024-07-01 00:00:00",
+    "last_ts": "2024-12-31 23:00:00",
+    "hours": 4416,
+    "fixed": {
+      "tau": null,
+      "w": 0.4,
+      "w_mlp": 0.55,
+      "e_net": 3,
+      "e_mlp": 8
+    },
+    "catboost": false,
+    "times_s": {
+      "GBM": 916.2,
+      "ResNet+MLP": 563.7,
+      "LEAR": 128.5
+    },
+    "runtime_min": 26.9
+  },
+  "O2_Price": {
+    "target": "Price",
+    "origin": "O2",
+    "first_ts": "2025-01-01 00:00:00",
+    "last_ts": "2025-06-30 23:00:00",
+    "hours": 4344,
+    "fixed": {
+      "tau": 0.3,
+      "w": 0.35,
+      "w_mlp": 0.5,
+      "e_net": 7,
+      "e_mlp": 7
+    },
+    "catboost": false,
+    "times_s": {
+      "GBM": 821.0,
+      "classifier": 66.8,
+      "ResNet+MLP": 774.4,
+      "LEAR": 119.8
+    },
+    "runtime_min": 29.8
+  },
+  "O2_Load": {
+    "target": "Load",
+    "origin": "O2",
+    "first_ts": "2025-01-01 00:00:00",
+    "last_ts": "2025-06-30 23:00:00",
+    "hours": 4344,
+    "fixed": {
+      "tau": null,
+      "w": 0.4,
+      "w_mlp": 0.55,
+      "e_net": 3,
+      "e_mlp": 8
+    },
+    "catboost": false,
+    "times_s": {
+      "GBM": 806.1,
+      "ResNet+MLP": 593.6,
+      "LEAR": 120.2
+    },
+    "runtime_min": 25.4
+  },
+  "test_Price": {
+    "target": "Price",
+    "origin": "test",
+    "first_ts": "2026-01-01 00:00:00",
+    "last_ts": "2026-11-06 23:00:00",
+    "hours": 7440,
+    "fixed": {
+      "tau": 0.3,
+      "w": 0.35,
+      "w_mlp": 0.5,
+      "e_net": 7,
+      "e_mlp": 7
+    },
+    "catboost": false,
+    "times_s": {
+      "GBM": 373.0,
+      "classifier": 169.0,
+      "LEAR": 160.5
+    },
+    "runtime_min": 11.8
+  },
+  "test_Load": {
+    "target": "Load",
+    "origin": "test",
+    "first_ts": "2026-01-01 00:00:00",
+    "last_ts": "2026-11-06 23:00:00",
+    "hours": 7440,
+    "fixed": {
+      "tau": null,
+      "w": 0.4,
+      "w_mlp": 0.55,
+      "e_net": 3,
+      "e_mlp": 8
+    },
+    "catboost": false,
+    "times_s": {
+      "GBM": 464.0,
+      "LEAR": 174.7
+    },
+    "runtime_min": 10.7
+  },
+  "O1_Price_lear": {
+    "target": "Price",
+    "origin": "O1",
+    "first_ts": "2024-07-01 00:00:00",
+    "last_ts": "2024-12-31 23:00:00",
+    "hours": 4416,
+    "fixed": {
+      "tau": 0.3,
+      "w": 0.35,
+      "w_mlp": 0.5,
+      "e_net": 7,
+      "e_mlp": 7
+    },
+    "catboost": false,
+    "times_s": {
+      "LEAR": 100.3
+    },
+    "runtime_min": 1.7
+  },
+  "O1_Price_cb": {
+    "target": "Price",
+    "origin": "O1",
+    "first_ts": "2024-07-01 00:00:00",
+    "last_ts": "2024-12-31 23:00:00",
+    "hours": 4416,
+    "fixed": {
+      "tau": 0.3,
+      "w": 0.35,
+      "w_mlp": 0.5,
+      "e_net": 7,
+      "e_mlp": 7
+    },
+    "catboost": true,
+    "catboost_choice": {
+      "depth": 6,
+      "lr": 0.03
+    },
+    "times_s": {
+      "CatBoost": 160.9
+    },
+    "runtime_min": 4.1
+  },
+  "O1_Load_lear": {
+    "target": "Load",
+    "origin": "O1",
+    "first_ts": "2024-07-01 00:00:00",
+    "last_ts": "2024-12-31 23:00:00",
+    "hours": 4416,
+    "fixed": {
+      "tau": null,
+      "w": 0.4,
+      "w_mlp": 0.55,
+      "e_net": 3,
+      "e_mlp": 8
+    },
+    "catboost": false,
+    "times_s": {
+      "LEAR": 93.5
+    },
+    "runtime_min": 1.6
+  },
+  "O1_Load_cb": {
+    "target": "Load",
+    "origin": "O1",
+    "first_ts": "2024-07-01 00:00:00",
+    "last_ts": "2024-12-31 23:00:00",
+    "hours": 4416,
+    "fixed": {
+      "tau": null,
+      "w": 0.4,
+      "w_mlp": 0.55,
+      "e_net": 3,
+      "e_mlp": 8
+    },
+    "catboost": true,
+    "catboost_choice": {
+      "depth": 8,
+      "lr": 0.03
+    },
+    "times_s": {
+      "CatBoost": 409.2
+    },
+    "runtime_min": 8.3
+  },
+  "O2_Price_lear": {
+    "target": "Price",
+    "origin": "O2",
+    "first_ts": "2025-01-01 00:00:00",
+    "last_ts": "2025-06-30 23:00:00",
+    "hours": 4344,
+    "fixed": {
+      "tau": 0.3,
+      "w": 0.35,
+      "w_mlp": 0.5,
+      "e_net": 7,
+      "e_mlp": 7
+    },
+    "catboost": false,
+    "times_s": {
+      "LEAR": 90.0
+    },
+    "runtime_min": 1.5
+  },
+  "O2_Price_cb": {
+    "target": "Price",
+    "origin": "O2",
+    "first_ts": "2025-01-01 00:00:00",
+    "last_ts": "2025-06-30 23:00:00",
+    "hours": 4344,
+    "fixed": {
+      "tau": 0.3,
+      "w": 0.35,
+      "w_mlp": 0.5,
+      "e_net": 7,
+      "e_mlp": 7
+    },
+    "catboost": true,
+    "catboost_choice": {
+      "depth": 6,
+      "lr": 0.03
+    },
+    "times_s": {
+      "CatBoost": 194.3
+    },
+    "runtime_min": 4.8
+  },
+  "O2_Load_lear": {
+    "target": "Load",
+    "origin": "O2",
+    "first_ts": "2025-01-01 00:00:00",
+    "last_ts": "2025-06-30 23:00:00",
+    "hours": 4344,
+    "fixed": {
+      "tau": null,
+      "w": 0.4,
+      "w_mlp": 0.55,
+      "e_net": 3,
+      "e_mlp": 8
+    },
+    "catboost": false,
+    "times_s": {
+      "LEAR": 98.0
+    },
+    "runtime_min": 1.7
+  },
+  "O2_Load_cb": {
+    "target": "Load",
+    "origin": "O2",
+    "first_ts": "2025-01-01 00:00:00",
+    "last_ts": "2025-06-30 23:00:00",
+    "hours": 4344,
+    "fixed": {
+      "tau": null,
+      "w": 0.4,
+      "w_mlp": 0.55,
+      "e_net": 3,
+      "e_mlp": 8
+    },
+    "catboost": true,
+    "catboost_choice": {
+      "depth": 8,
+      "lr": 0.03
+    },
+    "times_s": {
+      "CatBoost": 423.7
+    },
+    "runtime_min": 8.4
+  },
+  "test_Price_lear": {
+    "target": "Price",
+    "origin": "test",
+    "first_ts": "2026-01-01 00:00:00",
+    "last_ts": "2026-11-06 23:00:00",
+    "hours": 7440,
+    "fixed": {
+      "tau": 0.3,
+      "w": 0.35,
+      "w_mlp": 0.5,
+      "e_net": 7,
+      "e_mlp": 7
+    },
+    "catboost": false,
+    "times_s": {
+      "LEAR": 165.7
+    },
+    "runtime_min": 2.8
+  },
+  "test_Price_cb": {
+    "target": "Price",
+    "origin": "test",
+    "first_ts": "2026-01-01 00:00:00",
+    "last_ts": "2026-11-06 23:00:00",
+    "hours": 7440,
+    "fixed": {
+      "tau": 0.3,
+      "w": 0.35,
+      "w_mlp": 0.5,
+      "e_net": 7,
+      "e_mlp": 7
+    },
+    "catboost": true,
+    "catboost_choice": {
+      "depth": 6,
+      "lr": 0.03
+    },
+    "times_s": {
+      "CatBoost": 396.6
+    },
+    "runtime_min": 8.0
+  },
+  "test_Load_lear": {
+    "target": "Load",
+    "origin": "test",
+    "first_ts": "2026-01-01 00:00:00",
+    "last_ts": "2026-11-06 23:00:00",
+    "hours": 7440,
+    "fixed": {
+      "tau": null,
+      "w": 0.4,
+      "w_mlp": 0.55,
+      "e_net": 3,
+      "e_mlp": 8
+    },
+    "catboost": false,
+    "times_s": {
+      "LEAR": 165.6
+    },
+    "runtime_min": 2.8
+  },
+  "test_Load_cb": {
+    "target": "Load",
+    "origin": "test",
+    "first_ts": "2026-01-01 00:00:00",
+    "last_ts": "2026-11-06 23:00:00",
+    "hours": 7440,
+    "fixed": {
+      "tau": null,
+      "w": 0.4,
+      "w_mlp": 0.55,
+      "e_net": 3,
+      "e_mlp": 8
+    },
+    "catboost": true,
+    "catboost_choice": {
+      "depth": 8,
+      "lr": 0.03
+    },
+    "times_s": {
+      "CatBoost": 907.4
+    },
+    "runtime_min": 16.5
+  }
+}

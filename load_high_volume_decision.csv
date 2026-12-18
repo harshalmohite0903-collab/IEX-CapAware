@@ -1,0 +1,46 @@
+Model,Threshold,Thr_MWh,Events,Hits,Missed,False_alarms,Precision,Recall,F1,MAE_in_event_hours,Hours_abs_err_gt_2000
+Naive (previous day),P90 of training+validation,8879,2545,2106,439,432,83.0,82.8,82.9,1056.0,745
+Naive (previous day),P90 of 2025,9558,1970,1549,421,414,78.9,78.6,78.8,1091.9,745
+Naive (previous day),P90 of test (retrospective),11580,744,491,253,253,66.0,66.0,66.0,1127.7,745
+Linear Regression,P90 of training+validation,8879,2545,1891,654,231,89.1,74.3,81.0,1279.0,882
+Linear Regression,P90 of 2025,9558,1970,1306,664,196,87.0,66.3,75.2,1409.1,882
+Linear Regression,P90 of test (retrospective),11580,744,237,507,51,82.3,31.9,45.9,1943.1,882
+Random Forest,P90 of training+validation,8879,2545,1795,750,195,90.2,70.5,79.2,1428.2,971
+Random Forest,P90 of 2025,9558,1970,1229,741,150,89.1,62.4,73.4,1575.6,971
+Random Forest,P90 of test (retrospective),11580,744,61,683,28,68.5,8.2,14.6,2249.3,971
+GBM (static),P90 of training+validation,8879,2545,1909,636,239,88.9,75.0,81.4,1431.8,922
+GBM (static),P90 of 2025,9558,1970,1305,665,220,85.6,66.2,74.7,1582.1,922
+GBM (static),P90 of test (retrospective),11580,744,52,692,14,78.8,7.0,12.8,2381.9,922
+FFNN (MLP),P90 of training+validation,8879,2545,1522,1023,170,90.0,59.8,71.8,1812.8,1188
+FFNN (MLP),P90 of 2025,9558,1970,911,1059,150,85.9,46.2,60.1,2031.4,1188
+FFNN (MLP),P90 of test (retrospective),11580,744,81,663,36,69.2,10.9,18.8,3026.8,1188
+LSTM,P90 of training+validation,8879,2545,1950,595,290,87.1,76.6,81.5,1348.3,1024
+LSTM,P90 of 2025,9558,1970,1337,633,242,84.7,67.9,75.3,1505.3,1024
+LSTM,P90 of test (retrospective),11580,744,109,635,21,83.8,14.7,24.9,2274.9,1024
+ResNet alone,P90 of training+validation,8879,2545,1668,877,215,88.6,65.5,75.3,1766.1,1282
+ResNet alone,P90 of 2025,9558,1970,896,1074,137,86.7,45.5,59.7,2031.4,1282
+ResNet alone,P90 of test (retrospective),11580,744,0,744,0,0.0,0.0,0.0,3285.6,1282
+P2 GBM-ResNet hybrid (static),P90 of training+validation,8879,2545,1804,741,214,89.4,70.9,79.1,1625.2,1069
+P2 GBM-ResNet hybrid (static),P90 of 2025,9558,1970,1099,871,171,86.5,55.8,67.8,1847.7,1069
+P2 GBM-ResNet hybrid (static),P90 of test (retrospective),11580,744,1,743,1,50.0,0.1,0.3,2955.9,1069
+GBM + ResNet residual corrector,P90 of training+validation,8879,2545,1767,778,180,90.8,69.4,78.7,1571.9,1033
+GBM + ResNet residual corrector,P90 of 2025,9558,1970,1169,801,180,86.7,59.3,70.4,1732.3,1033
+GBM + ResNet residual corrector,P90 of test (retrospective),11580,744,76,668,25,75.2,10.2,18.0,2578.8,1033
+GBM rolling,P90 of training+validation,8879,2545,1991,554,281,87.6,78.2,82.7,1164.4,677
+GBM rolling,P90 of 2025,9558,1970,1436,534,256,84.9,72.9,78.4,1244.2,677
+GBM rolling,P90 of test (retrospective),11580,744,286,458,75,79.2,38.4,51.8,1657.9,677
+Window average rolling,P90 of training+validation,8879,2545,1952,593,270,87.8,76.7,81.9,1210.2,733
+Window average rolling,P90 of 2025,9558,1970,1403,567,238,85.5,71.2,77.7,1304.0,733
+Window average rolling,P90 of test (retrospective),11580,744,240,504,53,81.9,32.3,46.3,1782.5,733
+P1 CR-GBM,P90 of training+validation,8879,2545,1952,593,270,87.8,76.7,81.9,1210.2,733
+P1 CR-GBM,P90 of 2025,9558,1970,1403,567,238,85.5,71.2,77.7,1304.0,733
+P1 CR-GBM,P90 of test (retrospective),11580,744,240,504,53,81.9,32.3,46.3,1782.5,733
+P2 GBM-ResNet hybrid,P90 of training+validation,8879,2545,2025,520,299,87.1,79.6,83.2,1162.6,671
+P2 GBM-ResNet hybrid,P90 of 2025,9558,1970,1455,515,266,84.5,73.9,78.8,1256.4,671
+P2 GBM-ResNet hybrid,P90 of test (retrospective),11580,744,227,517,44,83.8,30.5,44.7,1785.2,671
+GBM + MLP hybrid (no skip),P90 of training+validation,8879,2545,2026,519,302,87.0,79.6,83.2,1187.5,714
+GBM + MLP hybrid (no skip),P90 of 2025,9558,1970,1443,527,263,84.6,73.2,78.5,1286.1,714
+GBM + MLP hybrid (no skip),P90 of test (retrospective),11580,744,201,543,38,84.1,27.0,40.9,1872.4,714
+ResNet rolling,P90 of training+validation,8879,2545,2040,505,319,86.5,80.2,83.2,1184.7,716
+ResNet rolling,P90 of 2025,9558,1970,1448,522,283,83.7,73.5,78.2,1289.2,716
+ResNet rolling,P90 of test (retrospective),11580,744,205,539,47,81.3,27.6,41.2,1880.6,716
